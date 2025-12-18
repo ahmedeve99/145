@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>SARA FB Slots</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--b:#0a5cff;--b2:#3b82f6;--bg:#f4f8ff}
+*{box-sizing:border-box;font-family:Cairo}
+body{margin:0;background:linear-gradient(135deg,var(--bg),#eaf1ff)}
+button{cursor:pointer;border:none;border-radius:14px;padding:14px;background:linear-gradient(135deg,var(--b),var(--b2));color:#fff;font-size:16px}
+.landing,.login,.app{display:none}
+.landing{height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.login{max-width:400px;margin:100px auto;background:#fff;padding:30px;border-radius:20px}
+.app{display:flex;height:100vh}
+.sidebar{width:240px;background:linear-gradient(180deg,var(--b),var(--b2));color:#fff;padding:20px;overflow:auto}
+.slot-item{display:flex;align-items:center;gap:10px;padding:10px;border-radius:10px;cursor:pointer}
+.slot-item:hover{background:rgba(255,255,255,.2)}
+.content{flex:1;padding:30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:20px}
+.slot{background:#fff;padding:20px;border-radius:18px;text-align:center;box-shadow:0 10px 25px rgba(0,0,0,.1);transition:.3s}
+.slot:hover{transform:translateY(-8px)}
+.fb{display:flex;justify-content:center;align-items:center;height:100%}
+.fb-box{background:#1877f2;color:#fff;padding:40px;border-radius:20px;text-align:center}
+img{width:40px}
+</style>
+</head>
+<body>
+
+<div class="landing" id="landing">
+<h1>SARA Facebook Slots</h1>
+<button onclick="goLogin()">تسجيل دخول</button>
+</div>
+
+<div class="login" id="login">
+<h2>أدخل رمز الدخول</h2>
+<input id="code" style="width:100%;padding:14px;border-radius:12px;margin-bottom:15px">
+<button onclick="doLogin()">دخول</button>
+</div>
+
+<div class="app" id="app">
+<div class="sidebar" id="sidebar"><h3>Slots</h3></div>
+<div class="content" id="content"></div>
+</div>
+
+<script>
+landing.style.display='flex'
+
+function goLogin(){
+ landing.style.display='none'
+ login.style.display='block'
+}
+
+function doLogin(){
+ fetch('http://127.0.0.1:5000/login',{
+  method:'POST',
+  headers:{'Content-Type':'application/json'},
+  body:JSON.stringify({code:code.value})
+ }).then(r=>{
+  if(r.ok){
+    login.style.display='none'
+    app.style.display='flex'
+    loadSlots()
+  } else alert('رمز غير صحيح')
+ })
+}
+
+function loadSlots(){
+ content.innerHTML='<div class="grid" id="grid"></div>'
+ for(let i=1;i<=50;i++){
+  sidebar.innerHTML+=`
+   <div class="slot-item" onclick="openSlot(${i})">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/0/05/Facebook_Logo_%282019%29.png">
+    Slot ${i}
+   </div>`
+  grid.innerHTML+=`
+   <div class="slot" onclick="openSlot(${i})">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/0/05/Facebook_Logo_%282019%29.png">
+    <div>Slot ${i}</div>
+   </div>`
+ }
+}
+
+function openSlot(i){
+ content.innerHTML=`
+ <div class="fb">
+  <div class="fb-box">
+   <h2>Slot ${i}</h2>
+   <p>تسجيل دخول فيسبوك</p>
+   <button onclick="window.open('https://www.facebook.com/login','_blank')">Login Facebook</button>
+  </div>
+ </div>`
+}
+</script>
+</body>
+</html>
